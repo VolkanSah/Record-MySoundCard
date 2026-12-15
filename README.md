@@ -1,8 +1,8 @@
-# Record-MySoundCard
+# SoundCard-Record
+
+> **Micro Python coding: one file, no cloud, no account.**
 
 Record what your sound card hears, or what your computer plays, to a local file.
-
-One Python file. No cloud, no account, no subscription.
 
 Made for digitizing cassettes and other analog sources, and for keeping a local copy of audio you have the right to record.
 
