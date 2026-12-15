@@ -1,6 +1,7 @@
 > Want to download a music clip what I create and they want money for download?
 
-# FUCK YOU! FUCK YOU SO MUCH! 
+# WTF
+#### FUCK YOU! FUCK YOU SO MUCH! 
 Need Solution!, cause I hate paywalls.
 
 My solution without cracking DRM. Just record what the sound card plays.
