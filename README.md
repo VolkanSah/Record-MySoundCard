@@ -17,11 +17,11 @@ An audio recorder. It listens to the sound card of your own computer and saves w
 
 ## Features
 
-- **Menu:** run without arguments for a simple menu (cassette / system sound / stream / level test / device list). Made for users who do not want to deal with command-line flags.
+- **Menu** for users who do not want command-line flags, plus the full command line for everyone else.
 - **Tape mode:** record from the sound card input with a live level meter and clipping warning, optional live monitoring in headphones, split into tracks at pauses, normalize, convert to FLAC or MP3 (320k).
 - **System sound (WASAPI loopback, Windows only):** records what Windows plays, whether over speakers, headphones or Bluetooth.
-- **Signal check (`--meter`):** shows which device actually receives a signal.
-- **Silent-recording detection:** warns when only noise was recorded.
+- **Signal check:** shows which device actually receives a signal.
+- **Silent-recording detection:** warns when only noise was recorded and keeps the file for inspection instead of processing it.
 - **No Bluetooth headset microphone:** never opened by default, because Windows then switches the headphones to phone quality. Only `--allow-headset` overrides this.
 - **Stream recording:** see below.
 - **Languages:** German (default) and English via `--en`.
@@ -32,37 +32,85 @@ An audio recorder. It listens to the sound card of your own computer and saves w
 pip install sounddevice numpy PyAudioWPatch
 ```
 
-`PyAudioWPatch` is only needed for system sound recording. `ffmpeg` is required for FLAC, MP3, splitting and normalizing: put it in `C:\ffmpeg\bin\` or in your `PATH`. The last chosen device is remembered in `aufnahme_config.json` next to the script.
+- `PyAudioWPatch` is only needed for system sound recording.
+- `ffmpeg` is required for FLAC, MP3, splitting and normalizing. Put it in `C:\ffmpeg\bin\` or in your `PATH`.
+- The last chosen device is remembered in `aufnahme_config.json` next to the script.
 
-## Usage
-
-Menu:
-
-```
-python record_aufnahme.py
-python record_aufnahme.py --en       # English
-```
-
-Command line:
+## Quick start
 
 ```
-python record_aufnahme.py --meter                              # where does the signal arrive?
-python record_aufnahme.py --monitor --split --flac             # cassette via line-in
-python record_aufnahme.py --device line --monitor --split --mp3
-python record_aufnahme.py --loopback --flac                    # system sound
-python record_aufnahme.py --list                               # list devices
+python record.py            # menu (German)
+python record.py --en       # menu (English)
 ```
 
-Press Enter to stop recording. Add `--en` anywhere for English output.
+Press Enter to stop a recording. After it finishes you are back in the menu.
+
+## The menu
+
+Starts when the script is run without arguments.
+
+| # | Entry | What it does |
+|---|---|---|
+| 1 | Record cassette / line-in | Pick the input from a numbered list, then answer a few questions: format (FLAC / MP3 / WAV), split into tracks at pauses, normalize, monitor in headphones, file name. |
+| 2 | Record system sound | Records whatever the PC plays (needs `PyAudioWPatch`). Same questions, without monitoring. |
+| 3 | Record internet radio / stream | Asks for the URL, whether to save it unchanged (`--copy`) or convert it, and the file name. |
+| 4 | Test levels | Live meter of all inputs; the one that shows a signal while you play is your source. Do this first. |
+| 5 | Show devices | Lists all recording devices. |
+| 6 | Language | Switches German / English. |
+| 7 | Advanced options | See next section. |
+| 0 | Quit | |
+
+Every question has a default: just press Enter if unsure. Enter at the file name creates `aufnahme_<timestamp>`.
+
+### Advanced options (menu 7)
+
+Settings apply to all recordings of the current session.
+
+| Option | Command line | Meaning |
+|---|---|---|
+| Allow Bluetooth headset mics | `--allow-headset` | Opens headset mics anyway. The headphones switch to phone quality. |
+| Keep original WAV | `--keep-wav` | Keeps the uncompressed recording after conversion. |
+| Silence threshold (dB) | `--silence-db` | Level below which the tool counts the signal as silence. Default `-50`. |
+| Minimum pause length (s) | `--silence-sec` | How long a pause must last to split tracks. Default `2`. |
+| Sample rate (Hz) | `--rate` | Empty = device default. |
+| Monitor output | `--monitor NAME` | Output used for live listening (part of its name). |
+| System sound output | `--loopback NAME` | Output to record (part of its name). |
+
+#### Tuning track splitting
+
+Splitting (`--split`) cuts where the signal stays below the silence threshold for at least the minimum pause length. Cassettes differ, so adjust both values to the tape:
+
+| Problem | Fix |
+|---|---|
+| Tracks are not separated, one big file | Pauses are too short or too noisy: lower the minimum pause (e.g. `1`) or raise the threshold (e.g. `-40`, a noisy tape's "silence" is louder than -50 dB). |
+| Songs are cut in the middle | Quiet passages count as pauses: raise the minimum pause (e.g. `3` or `4`) or lower the threshold (e.g. `-55`). |
+| Too many tiny tracks | Same as above; tracks shorter than 5 seconds are discarded automatically. |
+
+If no pause is found, the recording stays a single file and the tool tells you.
+
+## Command line
+
+```
+python record.py --meter                                    # where does the signal arrive?
+python record.py --monitor --split --flac                   # cassette via line-in
+python record.py --device line --monitor --split --mp3
+python record.py --split --silence-db -40 --silence-sec 1   # tune pause detection
+python record.py --loopback --flac                          # system sound
+python record.py --list                                     # list devices
+```
+
+Add `--en` anywhere for English output.
 
 | Option | Meaning |
 |---|---|
+| `--en` | English output |
 | `--meter` | live level of all devices |
 | `--list` | list recording devices |
 | `--device NAME` | choose source by part of its name |
 | `--loopback [OUTPUT]` | record system sound |
 | `--monitor [OUTPUT]` | listen live in headphones |
-| `--split` | split into tracks at pauses (`--silence-db`, `--silence-sec`) |
+| `--split` | split into tracks at pauses |
+| `--silence-db`, `--silence-sec` | pause detection (default -50 dB, 2 s) |
 | `--norm` | raise peak to -1 dB |
 | `--mp3` / `--flac` | output format (default WAV) |
 | `--keep-wav` | keep the WAV original |
@@ -70,7 +118,13 @@ Press Enter to stop recording. Add `--en` anywhere for English output.
 | `--rate HZ` | sample rate |
 | `--allow-headset` | open Bluetooth headset mics anyway |
 | `--url URL` / `--copy` | stream recording |
-| `--en` | English output |
+
+## Recording tips
+
+1. Run the meter (menu 4 / `--meter`) while playing. The device marked "signal arrives here" is the source to pick.
+2. Set the input level in the Windows sound settings so the display never shows "clipping". Too loud sounds worse than too quiet, which `--norm` can fix afterwards.
+3. Use `--monitor` with headphones to listen while recording. Bluetooth output is fine for listening; only the headset microphone is blocked.
+4. "Stereo Mix" captures silence when the sound plays over Bluetooth. Use system sound (loopback) or a real input instead.
 
 ## Stream recording
 
