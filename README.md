@@ -1,8 +1,6 @@
 # no-paywall-for-my-ears
 ###### record_aufnahme.py (de-version) 
 
-> quick use: install dependens > run> python file.py --mp3 than chose 0 and have fun
-
 Record what your computer plays, or what your sound card hears, to a local file.
 
 One Python file. No cloud, no account, no subscription.
