@@ -90,16 +90,52 @@ If no pause is found, the recording stays a single file and the tool tells you.
 
 ## Command line
 
+Everything the menu can do works with flags too, and flags can be combined freely. Any flag except `--en` disables the menu. Add `--en` anywhere for English output. `Ctrl+C` or Enter stops a recording.
+
+### Menu entry → command
+
+| Menu | Command |
+|---|---|
+| 1 Cassette / line-in | `python record.py --monitor --split --flac` |
+| 2 System sound | `python record.py --loopback --flac` |
+| 3 Stream | `python record.py --url URL --copy` or `python record.py --url URL --mp3` |
+| 4 Test levels | `python record.py --meter` |
+| 5 Show devices | `python record.py --list` |
+| 6 Language | `--en` |
+| 7 Advanced options | see table below |
+
+Without `--device`, the source is picked from a numbered list (in line-in mode). With `--device NAME` it is chosen directly by part of its name, so the command can run without any questions, e.g. in a script.
+
+### Menu 7 → flags
+
+| Menu 7 option | Flag | Example |
+|---|---|---|
+| Allow Bluetooth headset mics | `--allow-headset` | `python record.py --device headset --allow-headset` |
+| Keep original WAV | `--keep-wav` | `python record.py --flac --keep-wav` |
+| Silence threshold (dB) | `--silence-db` | `python record.py --split --silence-db -40` |
+| Minimum pause length (s) | `--silence-sec` | `python record.py --split --silence-sec 1` |
+| Sample rate (Hz) | `--rate` | `python record.py --rate 44100` |
+| Monitor output | `--monitor NAME` | `python record.py --monitor "Speakers"` |
+| System sound output | `--loopback NAME` | `python record.py --loopback "Speakers"` |
+
+The file name (asked in the menu) is `--out FILE`, for example `python record.py --flac --out tape1.flac`. If `--out` is missing, the file is named `aufnahme_<timestamp>`.
+
+### Recipes
+
 ```
-python record.py --meter                                    # where does the signal arrive?
-python record.py --monitor --split --flac                   # cassette via line-in
-python record.py --device line --monitor --split --mp3
-python record.py --split --silence-db -40 --silence-sec 1   # tune pause detection
-python record.py --loopback --flac                          # system sound
-python record.py --list                                     # list devices
+python record.py --meter                                       # 1st step: where does the signal arrive?
+python record.py --device line --monitor --split --flac        # cassette, no questions asked
+python record.py --split --silence-db -40 --silence-sec 1      # noisy tape, pauses are short
+python record.py --split --silence-sec 4                       # songs get cut: require longer pauses
+python record.py --norm --mp3 --out side_a.mp3                 # raise volume, one MP3 file
+python record.py --loopback --flac                             # whatever Windows plays
+python record.py --loopback "Speakers" --split --flac          # system sound of a specific output
+python record.py --url http://example.com/stream --copy        # stream, stored unchanged
+python record.py --url http://example.com/stream --mp3         # stream, converted to MP3
+python record.py --en --list                                   # English output
 ```
 
-Add `--en` anywhere for English output.
+### All options
 
 | Option | Meaning |
 |---|---|
@@ -107,17 +143,21 @@ Add `--en` anywhere for English output.
 | `--meter` | live level of all devices |
 | `--list` | list recording devices |
 | `--device NAME` | choose source by part of its name |
-| `--loopback [OUTPUT]` | record system sound |
-| `--monitor [OUTPUT]` | listen live in headphones |
+| `--loopback [OUTPUT]` | record system sound (optionally a specific output) |
+| `--monitor [OUTPUT]` | listen live in headphones (optionally a specific output) |
 | `--split` | split into tracks at pauses |
-| `--silence-db`, `--silence-sec` | pause detection (default -50 dB, 2 s) |
+| `--silence-db DB` | silence threshold for `--split` (default -50) |
+| `--silence-sec SEC` | minimum pause length for `--split` (default 2) |
 | `--norm` | raise peak to -1 dB |
 | `--mp3` / `--flac` | output format (default WAV) |
 | `--keep-wav` | keep the WAV original |
 | `--out FILE` | output file |
-| `--rate HZ` | sample rate |
+| `--rate HZ` | sample rate (default: device default) |
 | `--allow-headset` | open Bluetooth headset mics anyway |
-| `--url URL` / `--copy` | stream recording |
+| `--url URL` | record a stream instead of the sound card |
+| `--copy` | with `--url`: store the audio unchanged (saved as MP3 unless `--out` says otherwise) |
+
+Notes: `--mp3`, `--flac`, `--split` and `--norm` need ffmpeg. `--loopback` needs `PyAudioWPatch` and Windows. `--monitor` is not needed with `--loopback`, because the sound already plays through your output.
 
 ## Recording tips
 
