@@ -182,8 +182,7 @@ Notes: `--mp3`, `--flac`, `--split` and `--norm` need ffmpeg. `--loopback` needs
 - Only record content you created yourself or have the right to record.
 - Check the terms of service of the services you use. They may restrict recording or downloading.
 - Copyright law of your country applies. Keep recordings for personal use. Sharing or selling them is your responsibility.
-- Do not use this tool to bypass copy protection (DRM) or access controls.
-
+- Do not use this tool to bypass copy protection (DRM) or access controls!
 ## Disclaimer
 
 This software is provided "as is", without warranty of any kind. It is not affiliated with any website or service. Third-party packages (sounddevice, numpy, PyAudioWPatch, ffmpeg) have their own licenses.
