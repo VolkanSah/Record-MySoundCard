@@ -1,6 +1,6 @@
-# Just record "My SoundCard"
+# SoundCard-Record
 
-> **Micro Python coding: one file, no cloud, no account.**
+**Micro Python coding: one file, no cloud, no account.**
 
 Record what your sound card hears, or what your computer plays, to a local file.
 
@@ -25,6 +25,13 @@ An audio recorder. It listens to the sound card of your own computer and saves w
 - **No Bluetooth headset microphone:** never opened by default, because Windows then switches the headphones to phone quality. Only `--allow-headset` overrides this.
 - **Stream recording:** see below.
 - **Languages:** German (default) and English via `--en`.
+
+## Platform
+
+Built for Windows. Many audio tools for Windows are old or outdated, this one is a small modern alternative.
+
+- **Windows:** main target, everything works, including system sound via WASAPI loopback.
+- **Linux / macOS:** not a target, untested. Recording from line-in may work, system sound (`--loopback`) does not.
 
 ## Install
 
@@ -182,11 +189,12 @@ Notes: `--mp3`, `--flac`, `--split` and `--norm` need ffmpeg. `--loopback` needs
 - Only record content you created yourself or have the right to record.
 - Check the terms of service of the services you use. They may restrict recording or downloading.
 - Copyright law of your country applies. Keep recordings for personal use. Sharing or selling them is your responsibility.
-- Do not use this tool to bypass copy protection (DRM) or access controls!
+- Do not use this tool to bypass copy protection (DRM) or access controls.
+
 ## Disclaimer
 
 This software is provided "as is", without warranty of any kind. It is not affiliated with any website or service. Third-party packages (sounddevice, numpy, PyAudioWPatch, ffmpeg) have their own licenses.
 
-## AGPL 3License
+## License
 
-See the `LICENSE` file.
+AGPLv.3 and later - See the `LICENSE` file.
