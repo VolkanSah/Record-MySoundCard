@@ -1,4 +1,4 @@
-# SoundCard-Record
+# Record-MySoundCard
 
 Record what your sound card hears, or what your computer plays, to a local file.
 
