@@ -1,3 +1,4 @@
+> ./its-my-soundcard-not-yours!
 # record_aufnahme.py
 
 Record what your computer plays, or what your sound card hears, to a local file.
