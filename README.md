@@ -188,6 +188,6 @@ Notes: `--mp3`, `--flac`, `--split` and `--norm` need ffmpeg. `--loopback` needs
 
 This software is provided "as is", without warranty of any kind. It is not affiliated with any website or service. Third-party packages (sounddevice, numpy, PyAudioWPatch, ffmpeg) have their own licenses.
 
-## License
+## AGPL 3License
 
 See the `LICENSE` file.
