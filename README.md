@@ -1,61 +1,83 @@
-> Want to download a music clip what I create and they want money for download?
+# record_aufnahme.py
 
-# WTF
-#### FUCK YOU! FUCK YOU SO MUCH! 
-Need Solution!, cause I hate paywalls, after i pay!
+Record what your computer plays, or what your sound card hears, to a local file.
 
-My solution without cracking DRM. Just record what the sound card plays.
-No DRM is decrypted, nothing is patched. We press record on what you already hear. Fuck off 😃
+One Python file. No cloud, no account, no subscription.
 
-## The list: AI music sites that want money for your files
+## What it is, and what it is not
 
-Checked in December 2026. Pricing changes all the time, the game does not.
+This tool is an audio recorder. It listens to the sound card of your own computer and saves what it hears, the same way a tape recorder or any audio software does.
 
-| Site | Downloads |
-|---|---|
-| Suno | Free plan: no downloads. WAV and stems: paid only. |
-| Udio | Downloads switched off on all plans since November 2026. |
-| Boomy | Free plan: no downloads at all. |
-| AIVA | Free: non-commercial, limited. Owning your score: 33 EUR per month. |
-| Soundraw | Generate free, pay for the file. |
-| Mubert | Download and license: paid plans. |
-| Loudly | Download and license: paid plans. |
-| Stable Audio | Free tier: limited, non-commercial. |
-| ElevenLabs Music | Free tier: non-commercial, download limits. |
-| Beatoven.ai, Ecrett, CassetteAI and the rest | Same game, different logo. |
+The recording modes (loopback and tape mode) work with the sound card only:
 
+- They record the **sound that is played on your computer** (loopback) or the **sound card input**.
+- They do **not** log in to any website or service.
+- They do **not** download, unlock, decrypt or change any file from a website.
+- They do **not** bypass paywalls, accounts or copy protection. If a sound is not played on your computer, the tool cannot record it.
 
-#### Fuck off you all, Show me how you can block my sound card, you scammers!
+What you record, and what you may do with it, is up to you. Please read "Responsible use" below.
 
-## record_aufnahme.py
+## Features
 
-One file. No cloud, no account, no subscription.
+- **System output recording (WASAPI loopback):** records whatever Windows plays, e.g. speakers, headphones, Bluetooth or the browser.
+- **Tape mode:** record from the sound card input with a live level meter, split at pauses, normalize, and convert to mp3 or flac.
+- **No Bluetooth headset microphone:** the tool never opens it, because that is what makes recordings sound dull.
+- **Signal check:** shows which device actually receives a signal.
+- **Stream recording (separate mode):** see "Stream recording" below.
 
-- Records the system output (WASAPI loopback). Everything Windows plays: speakers, headphones, Bluetooth, browser
-- Tape mode: record from the sound card input with a live meter, split at pauses, normalize, convert to mp3 or flac
-- Never opens a Bluetooth headset mic. That is what makes the sound dull
-- Shows which device sees the signal
-- Records a stream URL directly, with --copy bit perfect
+## Install
 
-## Run
+```
+pip install sounddevice numpy PyAudioWPatch
+```
 
-    pip install sounddevice numpy PyAudioWPatch
-    # ffmpeg needed for mp3, flac, split and norm
+`ffmpeg` is required for mp3, flac, splitting and normalizing.
 
-    python record_aufnahme.py --loopback         # what Windows plays
-    python record_aufnahme.py --loopback --flac
-    python record_aufnahme.py --meter            # where does the signal arrive
-    python record_aufnahme.py --device line --monitor --split --mp3
+## Usage
 
-Enter stops the recording.
+```
+python record_aufnahme.py --loopback         # record what Windows plays
+python record_aufnahme.py --loopback --flac
+python record_aufnahme.py --meter            # show where the signal arrives
+python record_aufnahme.py --device line --monitor --split --mp3
+```
 
-## The boring part
+Press Enter to stop the recording.
 
-This records what you can already hear. Keep the files personal. Redistribution is on you.
+Quick start: install the requirements, run `python record_aufnahme.py --mp3`, and choose `0` (zero). This works if you hear sound through the speakers of your PC or laptop.
 
+## Stream recording
 
+<!-- TODO (author): check that this section matches what the code really does, or remove the mode. -->
 
-> Quick start: Install requiments open Terminal put  python record_aufnahme.py --mp3 than chose 0 (zero) thats fine if you hear with soundsystems on you PC/Laptop
+Separate from the sound card modes above, the tool can save a stream URL directly. This mode downloads the stream itself instead of recording the sound, and `--copy` keeps the stream data unchanged. Use it only for streams you have the right to save, for example your own or freely licensed ones. It does not work around any protection.
 
+## Why this exists
 
-##### Soon in english, sorry ( you knowi craft always first in german) 
+I create short audio clips with online music generators and wanted a simple local copy for my own showcase. Some services allow downloads only on paid plans, and I did not want to depend on that. The recording modes of this tool are a plain audio recorder: they record the sound your own computer plays, like any other recording software.
+
+## Responsible use
+
+- Only record content you created yourself or have the right to record.
+- Check the terms of service of the services you use. They may restrict recording or downloading, and the license for generated audio depends on the plan you use.
+- Copyright law of your country applies. Keep recordings for personal use. Sharing or selling them is your responsibility.
+- Do not use this tool to bypass copy protection (DRM) or access controls.
+
+## Disclaimer
+
+This software is provided "as is", without warranty of any kind. It is not affiliated with any website or service. Third-party packages (sounddevice, numpy, PyAudioWPatch, ffmpeg) have their own licenses.
+
+## License
+
+AGPL3 against Assholes! See the `LICENSE` file.
+
+## Outro
+
+Made at 3 a.m., fueled by gummy bears and rage.
+No account, no paywall on this page.
+To every wall that says "pay to hear your own sound":
+fuck you, I'll just press record and turn it up loud.
+
+Viva la Open Source.
+
+*Opinion and attitude, aimed at no one in particular.*
