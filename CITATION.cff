@@ -4,11 +4,12 @@ title: "SoundCard-Record"
 abstract: "Micro Python recorder for cassettes, line-in and system sound. Single file, local, with menu, FLAC/MP3 and track splitting."
 type: software
 authors:
-  - name: "System Hell Provocation"
+  - family-names: "Kücükbudak"
+    given-names: "Volkan"
 version: 1.0.0
 date-released: 2026-12-16
 license: MIT
-repository-code: "https://github.com/System-Hell-Provocation/SoundCard-Record"
+repository-code: "https://github.com/volkansah/Record-MySoundCard"
 keywords:
   - audio
   - recorder
