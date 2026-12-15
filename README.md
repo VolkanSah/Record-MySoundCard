@@ -24,6 +24,9 @@ Checked in December 2026. Pricing changes all the time, the game does not.
 | ElevenLabs Music | Free tier: non-commercial, download limits. |
 | Beatoven.ai, Ecrett, CassetteAI and the rest | Same game, different logo. |
 
+
+#### Fuck off you all, Show me how you can block my sound card, you scammers!
+
 ## record_aufnahme.py
 
 One file. No cloud, no account, no subscription.
