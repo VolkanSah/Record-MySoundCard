@@ -1,32 +1,30 @@
-# no-paywall-for-my-ears
-###### record_aufnahme.py (de-version) 
+# SoundCard-Record
 
-Record what your computer plays, or what your sound card hears, to a local file.
+Record what your sound card hears, or what your computer plays, to a local file.
 
 One Python file. No cloud, no account, no subscription.
 
-Made for digitizing cassettes and other analog sources, and for keeping a local copy of what your own PC plays.
+Made for digitizing cassettes and other analog sources, and for keeping a local copy of audio you have the right to record.
 
 ## What it is, and what it is not
 
-This tool is an audio recorder. It listens to the sound card of your own computer and saves what it hears, the same way a tape recorder or any audio software does.
+An audio recorder. It listens to the sound card of your own computer and saves what it hears, like a tape recorder or any other audio software.
 
-The recording modes (loopback and tape mode) work with the sound card only:
-
-- They record the **sound that is played on your computer** (loopback) or the **sound card input**.
-- They do **not** log in to any website or service.
-- They do **not** download, unlock, decrypt or change any file from a website.
-- They do **not** bypass paywalls, accounts or copy protection. If a sound is not played on your computer, the tool cannot record it.
-
-What you record, and what you may do with it, is up to you. Please read "Responsible use" below.
+- Records the **sound card input** (line-in, e.g. a cassette deck) or the **sound your computer plays** (loopback).
+- Does **not** log in to any website or service.
+- Does **not** download, unlock, decrypt or modify files from a website.
+- Does **not** bypass accounts, paywalls or copy protection. If a sound is not played on your computer, it cannot be recorded.
 
 ## Features
 
-- **System output recording (WASAPI loopback, Windows only):** records whatever Windows plays, e.g. speakers, headphones, Bluetooth or the browser.
-- **Tape mode:** record from the sound card input with a live level meter, split at pauses, normalize, and convert to mp3 or flac.
-- **No Bluetooth headset microphone:** by default the tool never opens it, because that switches the headphones to phone quality and makes recordings sound dull. Only the explicit `--allow-headset` flag overrides this.
-- **Signal check:** shows which device actually receives a signal.
-- **Stream recording (separate mode):** see "Stream recording" below.
+- **Menu:** run without arguments for a simple menu (cassette / system sound / stream / level test / device list). Made for users who do not want to deal with command-line flags.
+- **Tape mode:** record from the sound card input with a live level meter and clipping warning, optional live monitoring in headphones, split into tracks at pauses, normalize, convert to FLAC or MP3 (320k).
+- **System sound (WASAPI loopback, Windows only):** records what Windows plays, whether over speakers, headphones or Bluetooth.
+- **Signal check (`--meter`):** shows which device actually receives a signal.
+- **Silent-recording detection:** warns when only noise was recorded.
+- **No Bluetooth headset microphone:** never opened by default, because Windows then switches the headphones to phone quality. Only `--allow-headset` overrides this.
+- **Stream recording:** see below.
+- **Languages:** German (default) and English via `--en`.
 
 ## Install
 
@@ -34,33 +32,54 @@ What you record, and what you may do with it, is up to you. Please read "Respons
 pip install sounddevice numpy PyAudioWPatch
 ```
 
-`ffmpeg` is required for mp3, flac, splitting and normalizing. Put it in `C:\ffmpeg\bin\` or in your `PATH`. The tool remembers your last chosen device in `aufnahme_config.json` next to the script. Program messages are in German.
+`PyAudioWPatch` is only needed for system sound recording. `ffmpeg` is required for FLAC, MP3, splitting and normalizing: put it in `C:\ffmpeg\bin\` or in your `PATH`. The last chosen device is remembered in `aufnahme_config.json` next to the script.
 
 ## Usage
 
+Menu:
+
 ```
-python record_aufnahme.py --loopback         # record what Windows plays
-python record_aufnahme.py --loopback --flac
-python record_aufnahme.py --meter            # show where the signal arrives
+python record_aufnahme.py
+python record_aufnahme.py --en       # English
+```
+
+Command line:
+
+```
+python record_aufnahme.py --meter                              # where does the signal arrive?
+python record_aufnahme.py --monitor --split --flac             # cassette via line-in
 python record_aufnahme.py --device line --monitor --split --mp3
+python record_aufnahme.py --loopback --flac                    # system sound
+python record_aufnahme.py --list                               # list devices
 ```
 
-Press Enter to stop the recording.
+Press Enter to stop recording. Add `--en` anywhere for English output.
 
-Quick start: install the requirements, run `python record_aufnahme.py --mp3`, and choose `0` (zero). This works if you hear sound through the speakers of your PC or laptop.
+| Option | Meaning |
+|---|---|
+| `--meter` | live level of all devices |
+| `--list` | list recording devices |
+| `--device NAME` | choose source by part of its name |
+| `--loopback [OUTPUT]` | record system sound |
+| `--monitor [OUTPUT]` | listen live in headphones |
+| `--split` | split into tracks at pauses (`--silence-db`, `--silence-sec`) |
+| `--norm` | raise peak to -1 dB |
+| `--mp3` / `--flac` | output format (default WAV) |
+| `--keep-wav` | keep the WAV original |
+| `--out FILE` | output file |
+| `--rate HZ` | sample rate |
+| `--allow-headset` | open Bluetooth headset mics anyway |
+| `--url URL` / `--copy` | stream recording |
+| `--en` | English output |
 
 ## Stream recording
 
-Separate from the sound card modes above, the tool can save a stream URL directly (`--url`). In this mode the URL is handed to ffmpeg, which downloads the stream and saves it. With `--copy` the audio data is stored unchanged instead of being re-encoded. The tool itself adds no login, cookies, keys or other tricks, so it only works with streams that ffmpeg can open normally. Use it only for streams you have the right to save, for example your own or freely licensed ones. The tool does not try to work around any protection.
-
-## Why this exists
-
-I create short audio clips with online music generators and wanted a simple local copy for my own showcase. Some services allow downloads only on paid plans, and I did not want to depend on that. The recording modes of this tool are a plain audio recorder: they record the sound your own computer plays, like any other recording software.
+`--url` hands a stream URL to ffmpeg, which downloads and saves it. With `--copy` the audio data is stored unchanged. The tool adds no login, cookies, keys or other tricks, so it only works with streams ffmpeg can open normally. Use it only for streams you have the right to save, for example your own radio stream or freely licensed ones.
 
 ## Responsible use
 
 - Only record content you created yourself or have the right to record.
-- Check the terms of service of the services you use. They may restrict recording or downloading, and the license for generated audio depends on the plan you use.
+- Check the terms of service of the services you use. They may restrict recording or downloading.
 - Copyright law of your country applies. Keep recordings for personal use. Sharing or selling them is your responsibility.
 - Do not use this tool to bypass copy protection (DRM) or access controls.
 
@@ -71,14 +90,3 @@ This software is provided "as is", without warranty of any kind. It is not affil
 ## License
 
 See the `LICENSE` file.
-
-## Outro
-
-Made at 3 a.m., fueled by gummy bears and rage.
-No account, no paywall on this page.
-To every wall that says "pay to hear your own sound":
-fuck you, I'll just press record and turn it up loud.
-
-Viva la Open Source.
-
-*Opinion and attitude, aimed at no one in particular.*
