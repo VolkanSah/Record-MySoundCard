@@ -2,7 +2,7 @@
 
 # WTF
 #### FUCK YOU! FUCK YOU SO MUCH! 
-Need Solution!, cause I hate paywalls.
+Need Solution!, cause I hate paywalls, after i pay!
 
 My solution without cracking DRM. Just record what the sound card plays.
 No DRM is decrypted, nothing is patched. We press record on what you already hear. Fuck off 😃
