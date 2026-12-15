@@ -1,6 +1,6 @@
 # Security Policy
 
-SoundCard-Record runs locally. It has no server, no account, no telemetry and opens no network connections of its own. The only network access happens in stream mode (`--url`), where the URL you give is passed to ffmpeg.
+The SoundCard-Record runs locally. It has no server, no account, no telemetry and opens no network connections of its own. The only network access happens in stream mode (`--url`), where the URL you give is passed to ffmpeg.
 
 ## Scope
 
