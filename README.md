@@ -1,9 +1,10 @@
-> ./its-my-soundcard-not-yours!
 # record_aufnahme.py
 
 Record what your computer plays, or what your sound card hears, to a local file.
 
 One Python file. No cloud, no account, no subscription.
+
+Made for digitizing cassettes and other analog sources, and for keeping a local copy of what your own PC plays.
 
 ## What it is, and what it is not
 
@@ -20,9 +21,9 @@ What you record, and what you may do with it, is up to you. Please read "Respons
 
 ## Features
 
-- **System output recording (WASAPI loopback):** records whatever Windows plays, e.g. speakers, headphones, Bluetooth or the browser.
+- **System output recording (WASAPI loopback, Windows only):** records whatever Windows plays, e.g. speakers, headphones, Bluetooth or the browser.
 - **Tape mode:** record from the sound card input with a live level meter, split at pauses, normalize, and convert to mp3 or flac.
-- **No Bluetooth headset microphone:** the tool never opens it, because that is what makes recordings sound dull.
+- **No Bluetooth headset microphone:** by default the tool never opens it, because that switches the headphones to phone quality and makes recordings sound dull. Only the explicit `--allow-headset` flag overrides this.
 - **Signal check:** shows which device actually receives a signal.
 - **Stream recording (separate mode):** see "Stream recording" below.
 
@@ -32,7 +33,7 @@ What you record, and what you may do with it, is up to you. Please read "Respons
 pip install sounddevice numpy PyAudioWPatch
 ```
 
-`ffmpeg` is required for mp3, flac, splitting and normalizing.
+`ffmpeg` is required for mp3, flac, splitting and normalizing. Put it in `C:\ffmpeg\bin\` or in your `PATH`. The tool remembers your last chosen device in `aufnahme_config.json` next to the script. Program messages are in German.
 
 ## Usage
 
@@ -49,9 +50,7 @@ Quick start: install the requirements, run `python record_aufnahme.py --mp3`, an
 
 ## Stream recording
 
-<!-- TODO (author): check that this section matches what the code really does, or remove the mode. -->
-
-Separate from the sound card modes above, the tool can save a stream URL directly. This mode downloads the stream itself instead of recording the sound, and `--copy` keeps the stream data unchanged. Use it only for streams you have the right to save, for example your own or freely licensed ones. It does not work around any protection.
+Separate from the sound card modes above, the tool can save a stream URL directly (`--url`). In this mode the URL is handed to ffmpeg, which downloads the stream and saves it. With `--copy` the audio data is stored unchanged instead of being re-encoded. The tool itself adds no login, cookies, keys or other tricks, so it only works with streams that ffmpeg can open normally. Use it only for streams you have the right to save, for example your own or freely licensed ones. The tool does not try to work around any protection.
 
 ## Why this exists
 
@@ -70,7 +69,7 @@ This software is provided "as is", without warranty of any kind. It is not affil
 
 ## License
 
-AGPL3 against Assholes! See the `LICENSE` file.
+See the `LICENSE` file.
 
 ## Outro
 
