@@ -1,4 +1,4 @@
-# SoundCard-Record
+# Just record "My SoundCard"
 
 > **Micro Python coding: one file, no cloud, no account.**
 
