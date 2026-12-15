@@ -1,4 +1,5 @@
-# record_aufnahme.py
+# no-paywall-for-my-ears
+###### record_aufnahme.py (de-version) 
 
 Record what your computer plays, or what your sound card hears, to a local file.
 
