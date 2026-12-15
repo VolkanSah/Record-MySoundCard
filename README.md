@@ -29,12 +29,19 @@ An audio recorder. It listens to the sound card of your own computer and saves w
 ## Install
 
 ```
-pip install sounddevice numpy PyAudioWPatch
+pip install -r requirements.txt
 ```
 
-- `PyAudioWPatch` is only needed for system sound recording.
-- `ffmpeg` is required for FLAC, MP3, splitting and normalizing. Put it in `C:\ffmpeg\bin\` or in your `PATH`.
-- The last chosen device is remembered in `aufnahme_config.json` next to the script.
+| Package | Needed for |
+|---|---|
+| `numpy` | required |
+| `sounddevice` | required |
+| `PyAudioWPatch` | optional, system sound (`--loopback`, menu 2), Windows only |
+| `imageio-ffmpeg` | optional, fallback if no ffmpeg is found |
+
+Without `PyAudioWPatch` everything except system sound works. `ffmpeg` is required for FLAC, MP3, splitting and normalizing: put it in `C:\ffmpeg\bin\`, in your `PATH` (`winget install ffmpeg`), or let `imageio-ffmpeg` provide it. Plain WAV recording needs none of this.
+
+The last chosen device is remembered in `aufnahme_config.json` next to the script.
 
 ## Quick start
 
